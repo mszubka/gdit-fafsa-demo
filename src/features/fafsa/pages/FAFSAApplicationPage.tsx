@@ -51,7 +51,9 @@ export function FAFSAApplicationPage() {
       </a>
       <AppHeader />
       <AppBanner
-        bannerSrc="/assets/fafsa-banner.png"
+        leftSrc="/assets/banner-left.gif"
+        midSrc="/assets/banner-mid.gif"
+        rightSrc="/assets/banner-right.gif"
         logoSrc="/assets/fafsa-logo.png"
         logoAlt={LOGO_ALT}
         logoWidth={2014}
