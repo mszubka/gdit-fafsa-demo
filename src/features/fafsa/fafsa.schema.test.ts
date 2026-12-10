@@ -337,6 +337,19 @@ describe('FAFSA schema', () => {
     )
   })
 
+  it('keeps collecting errors when an unselected radio is null', () => {
+    const { issues } = issuesFor({
+      ...emptyFafsaFormValues,
+      dependencyStatus: null,
+      maritalStatus: null,
+    })
+    expect(issues.get('dependencyStatus')).toBe(fafsaMessages.dependencyStatus)
+    expect(issues.get('maritalStatus')).toBe(fafsaMessages.maritalStatus)
+    expect(issues.get('studentInfo.firstName')).toBe(fafsaMessages.firstName)
+    expect(issues.has('spouse.firstName')).toBe(false)
+    expect(issues.has('income.parentIncome')).toBe(false)
+  })
+
   it('reports every empty required field without inventing inactive-section errors', () => {
     const { issues } = issuesFor(emptyFafsaFormValues)
     expect([...issues.keys()].sort()).toEqual(

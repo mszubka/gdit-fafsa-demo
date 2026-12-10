@@ -9,12 +9,18 @@ export const emptyFafsaFormValues: FafsaFormValues = {
   },
   dependencyStatus: '',
   maritalStatus: '',
+  spouse: {
+    firstName: '',
+    lastName: '',
+    ssn: '',
+  },
   household: {
     numberInHousehold: '',
     numberInCollege: '',
   },
   income: {
     studentIncome: '',
+    parentIncome: '',
   },
   stateOfResidence: '',
 }
