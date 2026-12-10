@@ -1,41 +1,16 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
-import userEvent, { type UserEvent } from '@testing-library/user-event'
+import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { fillValidDependentSingle, renderApplication } from '@/tests/helpers.tsx'
 import { fafsaMessages } from '../fafsa.schema.ts'
-import { FAFSAApplicationPage } from './FAFSAApplicationPage.tsx'
 
 const LOGO_ALT = 'FAFSA — Free Application for Federal Student Aid'
 
 function setup() {
-  const user = userEvent.setup()
-  render(<FAFSAApplicationPage />)
-  return user
+  return renderApplication().user
 }
 
 function field(name: RegExp) {
   return screen.getByRole('textbox', { name })
-}
-
-async function fillValidApplication(user: UserEvent) {
-  await user.type(field(/^first name/i), 'Jane')
-  await user.type(field(/^last name/i), 'Smith')
-  const ssn = field(/^social security number/i)
-  await user.type(ssn, '123456789')
-  await user.tab()
-  fireEvent.change(screen.getByLabelText(/date of birth/i), {
-    target: { value: '2003-05-15' },
-  })
-  await user.click(screen.getByRole('radio', { name: 'Dependent' }))
-  await user.click(screen.getByRole('radio', { name: 'Single' }))
-  await user.type(screen.getByRole('spinbutton', { name: /number in household/i }), '4')
-  await user.type(screen.getByRole('spinbutton', { name: /number in college/i }), '1')
-  const studentIncome = field(/^student income/i)
-  await user.type(studentIncome, '5000')
-  await user.tab()
-  const parentIncome = field(/^parent income/i)
-  await user.type(parentIncome, '65000')
-  await user.tab()
-  await user.selectOptions(screen.getByRole('combobox', { name: /state of legal residence/i }), 'CA')
 }
 
 describe('FAFSA application page', () => {
@@ -103,6 +78,52 @@ describe('FAFSA application page', () => {
     expect(screen.queryByText(fafsaMessages.firstName)).not.toBeInTheDocument()
     await user.tab()
     expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveFocus()
+    expect(document.querySelector('[tabindex]:not([tabindex="-1"])')).not.toBeInTheDocument()
+  })
+
+  it('moves through controls with tab, shift+tab, radio arrows, and Enter', async () => {
+    const user = setup()
+
+    await user.tab()
+    expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveFocus()
+    await user.tab()
+    expect(field(/^first name/i)).toHaveFocus()
+    await user.tab({ shift: true })
+    expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveFocus()
+
+    await user.tab()
+    await user.tab()
+    expect(field(/^last name/i)).toHaveFocus()
+    await user.tab()
+    expect(field(/^social security number/i)).toHaveFocus()
+    await user.tab()
+    expect(screen.getByLabelText(/date of birth/i)).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('radio', { name: 'Dependent' })).toHaveFocus()
+    await user.keyboard('{ArrowDown}')
+    expect(screen.getByRole('radio', { name: 'Independent' })).toHaveFocus()
+    expect(screen.getByRole('radio', { name: 'Independent' })).toBeChecked()
+
+    await user.tab()
+    expect(screen.getByRole('radio', { name: 'Single' })).toHaveFocus()
+    await user.keyboard('{ArrowDown}')
+    const married = screen.getByRole('radio', { name: 'Married' })
+    expect(married).toHaveFocus()
+    expect(married).toBeChecked()
+    expect(field(/spouse's first name/i)).not.toHaveFocus()
+
+    await user.tab()
+    expect(field(/spouse's first name/i)).toHaveFocus()
+    await user.tab({ shift: true })
+    expect(married).toHaveFocus()
+
+    const submit = screen.getByRole('button', { name: 'Submit Application' })
+    for (let step = 0; step < 12 && document.activeElement !== submit; step += 1) {
+      await user.tab()
+    }
+    expect(submit).toHaveFocus()
+    await user.keyboard('{Enter}')
+    expect(screen.getByRole('heading', { name: /need your attention/i })).toHaveFocus()
   })
 
   it('shows a blur error, clears it on correction, and formats SSN and currency only on blur', async () => {
@@ -305,7 +326,7 @@ describe('FAFSA application page', () => {
 
   it('confirms a valid application without showing sensitive values and can start over', async () => {
     const user = setup()
-    await fillValidApplication(user)
+    await fillValidDependentSingle(user)
 
     await user.clear(field(/^last name/i))
     await user.click(screen.getByRole('button', { name: 'Submit Application' }))

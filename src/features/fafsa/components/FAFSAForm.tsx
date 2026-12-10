@@ -44,7 +44,7 @@ export function FAFSAForm({ summaryItems, summaryHeadingRef, onSubmit }: FAFSAFo
       <div className="border-t border-border-subtle pt-6">
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 font-semibold text-text-inverse hover:bg-primary-hover"
+          className="inline-flex min-h-11 max-w-full items-center justify-center rounded-md bg-primary px-5 text-center font-semibold whitespace-normal text-text-inverse hover:bg-primary-hover"
         >
           Submit Application
         </button>

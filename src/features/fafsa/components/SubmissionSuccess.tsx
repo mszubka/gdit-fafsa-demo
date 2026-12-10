@@ -21,7 +21,7 @@ export function SubmissionSuccess({ headingRef, onStartNew }: SubmissionSuccessP
       </p>
       <button
         type="button"
-        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md border border-brand-700 bg-surface-card px-5 font-semibold text-brand-700 hover:bg-brand-50"
+        className="mt-6 inline-flex min-h-11 max-w-full items-center justify-center rounded-md border border-brand-700 bg-surface-card px-5 text-center font-semibold whitespace-normal text-brand-700 hover:bg-brand-50"
         onClick={onStartNew}
       >
         Start New Application

@@ -48,12 +48,12 @@ export function RadioGroup({
           {helpText}
         </p>
       ) : null}
-      <div className="mt-2 grid gap-2 sm:grid-cols-2">
+      <div className="mt-2 grid min-w-0 gap-2 sm:grid-cols-2">
         {options.map((option) => (
           <label
             key={option.value}
             htmlFor={option.id}
-            className="flex min-h-11 items-center gap-3 rounded-md border border-border-control bg-surface-control px-3 text-text-primary hover:border-brand-700 hover:bg-brand-50 has-[:checked]:border-brand-900 has-[:checked]:bg-selected has-[:checked]:text-brand-900"
+            className="flex min-h-11 min-w-0 items-center gap-3 rounded-md border border-border-control bg-surface-control px-3 text-text-primary hover:border-brand-700 hover:bg-brand-50 has-[:checked]:border-brand-900 has-[:checked]:bg-selected has-[:checked]:text-brand-900"
           >
             <input
               ref={inputRef}

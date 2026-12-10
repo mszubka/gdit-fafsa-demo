@@ -20,7 +20,7 @@ export function FormField({
   children,
 }: FormFieldProps) {
   return (
-    <div className={className ? `flex flex-col gap-1 ${className}` : 'flex flex-col gap-1'}>
+    <div className={className ? `flex min-w-0 flex-col gap-1 ${className}` : 'flex min-w-0 flex-col gap-1'}>
       <label htmlFor={id} className="font-semibold text-text-primary">
         {required ? `${label} (required)` : label}
       </label>
