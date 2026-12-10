@@ -32,31 +32,37 @@ export const fafsaMessages = {
   state: 'Select your state of legal residence.',
 } as const
 
+/** React Hook Form stores an unselected radio group as null. Keep that from aborting the other checks. */
+const text = z
+  .string()
+  .nullish()
+  .transform((value) => value ?? '')
+
 const fafsaFormSchema = z.object({
   studentInfo: z.object({
-    firstName: z.string(),
-    lastName: z.string(),
-    ssn: z.string(),
-    dateOfBirth: z.string(),
+    firstName: text,
+    lastName: text,
+    ssn: text,
+    dateOfBirth: text,
   }),
-  dependencyStatus: z.string(),
-  maritalStatus: z.string(),
+  dependencyStatus: text,
+  maritalStatus: text,
   spouse: z
     .object({
-      firstName: z.string(),
-      lastName: z.string(),
-      ssn: z.string(),
+      firstName: text,
+      lastName: text,
+      ssn: text,
     })
-    .optional(),
+    .nullish(),
   household: z.object({
-    numberInHousehold: z.string(),
-    numberInCollege: z.string(),
+    numberInHousehold: text,
+    numberInCollege: text,
   }),
   income: z.object({
-    studentIncome: z.string(),
-    parentIncome: z.string().optional(),
+    studentIncome: text,
+    parentIncome: text.optional(),
   }),
-  stateOfResidence: z.string(),
+  stateOfResidence: text,
 })
 
 type FafsaRaw = z.infer<typeof fafsaFormSchema>
