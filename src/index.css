@@ -1,111 +1,98 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import 'tailwindcss';
+@import './ui/theme/tokens.css';
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/*
+  Color utilities reference token custom properties. Tailwind also aliases
+  those names inside @layer theme; the unlayered values in tokens.css win.
+*/
+@theme {
+  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme inline {
+  --color-brand-900: var(--color-brand-900);
+  --color-brand-800: var(--color-brand-800);
+  --color-brand-700: var(--color-brand-700);
+  --color-brand-600: var(--color-brand-600);
+  --color-brand-200: var(--color-brand-200);
+  --color-brand-100: var(--color-brand-100);
+  --color-brand-50: var(--color-brand-50);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-inverse: var(--color-text-inverse);
+  --color-surface-page: var(--color-surface-page);
+  --color-surface-card: var(--color-surface-card);
+  --color-surface-control: var(--color-surface-control);
+  --color-surface-disabled: var(--color-surface-disabled);
+  --color-border-control: var(--color-border-control);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-link: var(--color-link);
+  --color-focus: var(--color-focus);
+  --color-selected: var(--color-selected);
+  --color-info-text: var(--color-info-text);
+  --color-info-accent: var(--color-info-accent);
+  --color-info-border: var(--color-info-border);
+  --color-info-background: var(--color-info-background);
+  --color-warning-text: var(--color-warning-text);
+  --color-warning-accent: var(--color-warning-accent);
+  --color-warning-border: var(--color-warning-border);
+  --color-warning-background: var(--color-warning-background);
+  --color-error-text: var(--color-error-text);
+  --color-error-accent: var(--color-error-accent);
+  --color-error-border: var(--color-error-border);
+  --color-error-background: var(--color-error-background);
+  --color-success-text: var(--color-success-text);
+  --color-success-accent: var(--color-success-accent);
+  --color-success-border: var(--color-success-border);
+  --color-success-background: var(--color-success-background);
+  --color-banner-sky: var(--color-banner-sky);
+  --color-banner-hills: var(--color-banner-hills);
+  --color-banner-campus: var(--color-banner-campus);
+  --color-banner-meadow: var(--color-banner-meadow);
+  --color-banner-foliage: var(--color-banner-foliage);
+  --color-banner-green: var(--color-banner-green);
+}
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+@layer base {
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-surface-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
   }
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  h1 {
+    margin: 0;
+    color: var(--color-brand-900);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.25;
   }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  h2 {
+    margin: 0;
+    color: var(--color-brand-900);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
   }
-}
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+  h3 {
+    margin: 0;
+    color: var(--color-brand-900);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }
